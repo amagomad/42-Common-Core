@@ -1,0 +1,184 @@
+
+-----------------------
+
+MINISHELL
+
+minishell > cat << EOF | grep "hello" > hello.txt
+> hello
+> world
+> EOF
+
+minishell > cat hello.txt 
+> hello
+
+---
+
+BASH
+
+amagomad@c2r9p3:~/Documents/Tronc.Commun/42-minishell$ cat << EOF | grep "hello" > hello.txt
+> hello
+> world
+> EOF
+
+amagomad@c2r9p3:~/Documents/Tronc.Commun/42-minishell$ cat hello.txt 
+hello
+
+-------------------------
+
+- cat << 'EOF'
+- > $USER
+- > EOF
+- amagomad
+
+c pas censer expand si le delim apres heredoc est entre single quotes.
+
+
+
+minishell > bash
+==245765== Invalid free() / delete / delete[] / realloc()
+==245765==    at 0x484B27F: free (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==245765==    by 0x40758C: handle_token (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x401850: parse_line (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x401420: parse (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x40138F: handle_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x401326: main (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==  Address 0x4b73470 is 0 bytes inside a block of size 3 free'd
+==245765==    at 0x484B27F: free (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==245765==    by 0x4039EA: handle_single_quote (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x401966: read_line_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x401AA3: tokenize_with_quotes (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x401878: parse_line (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x401420: parse (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x40138F: handle_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x401326: main (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==  Block was alloc'd at
+==245765==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==245765==    by 0x403338: append_char_local (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x403976: handle_single_quote (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x401966: read_line_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x401AA3: tokenize_with_quotes (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x401878: parse_line (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x401420: parse (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x40138F: handle_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765==    by 0x401326: main (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==245765== 
+
+------------------------
+
+minishell > echo $USER
+amagomad
+minishell > echo "$USER"
+amagomad
+minishell > echo '"$USER"'
+==251526== Invalid read of size 1
+==251526==    at 0x408137: ft_strlen (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x407F64: ft_strdup (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40281B: duplicate_new_arg (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x4028FE: add_argument_to_command (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40297C: add_cmd_arg (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x402EDA: handle_arg_token (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x402D05: process_arg (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x402F93: process_token (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x4017EB: build_cmds (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x4018D0: parse_line (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401420: parse (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40138F: handle_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==  Address 0x4b67940 is 0 bytes inside a block of size 8 free'd
+==251526==    at 0x484B27F: free (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==251526==    by 0x4039AA: handle_single_quote (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401966: read_line_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401AA3: tokenize_with_quotes (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401878: parse_line (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401420: parse (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40138F: handle_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401326: main (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==  Block was alloc'd at
+==251526==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==251526==    by 0x403338: append_char_local (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x403936: handle_single_quote (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401966: read_line_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401AA3: tokenize_with_quotes (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401878: parse_line (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401420: parse (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40138F: handle_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401326: main (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526== 
+==251526== Invalid read of size 1
+==251526==    at 0x407F9B: ft_strdup (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40281B: duplicate_new_arg (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x4028FE: add_argument_to_command (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40297C: add_cmd_arg (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x402EDA: handle_arg_token (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x402D05: process_arg (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x402F93: process_token (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x4017EB: build_cmds (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x4018D0: parse_line (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401420: parse (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40138F: handle_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401326: main (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==  Address 0x4b67940 is 0 bytes inside a block of size 8 free'd
+==251526==    at 0x484B27F: free (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==251526==    by 0x4039AA: handle_single_quote (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401966: read_line_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401AA3: tokenize_with_quotes (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401878: parse_line (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401420: parse (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40138F: handle_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401326: main (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==  Block was alloc'd at
+==251526==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==251526==    by 0x403338: append_char_local (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x403936: handle_single_quote (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401966: read_line_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401AA3: tokenize_with_quotes (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401878: parse_line (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401420: parse (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40138F: handle_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401326: main (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526== 
+==251526== Invalid read of size 1
+==251526==    at 0x407FB0: ft_strdup (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40281B: duplicate_new_arg (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x4028FE: add_argument_to_command (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40297C: add_cmd_arg (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x402EDA: handle_arg_token (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x402D05: process_arg (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x402F93: process_token (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x4017EB: build_cmds (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x4018D0: parse_line (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401420: parse (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40138F: handle_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401326: main (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==  Address 0x4b67940 is 0 bytes inside a block of size 8 free'd
+==251526==    at 0x484B27F: free (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==251526==    by 0x4039AA: handle_single_quote (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401966: read_line_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401AA3: tokenize_with_quotes (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401878: parse_line (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401420: parse (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40138F: handle_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401326: main (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==  Block was alloc'd at
+==251526==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==251526==    by 0x403338: append_char_local (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x403936: handle_single_quote (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401966: read_line_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401AA3: tokenize_with_quotes (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401878: parse_line (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401420: parse (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x40138F: handle_loop (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526==    by 0x401326: main (in /home/amagomad/Documents/Tronc.Commun/42-minishell/minishell)
+==251526== 
+"$USER"
+
+---------------
+
+minishell > cat << 'EOF
+> 
+minishell > ^C
+minishell > ^C
+minishell > ^C
+minishell > ^C
+minishell > cat
+free(): double free detected in tcache 2
+[1]    252495 IOT instruction (core dumped)  ./minishell
